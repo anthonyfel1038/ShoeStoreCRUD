@@ -2,23 +2,23 @@ package entity;
 import core.DB;
 import java.sql.*;
 import java.util.*;
-public class ProductDAO implements DAO<Product> {
-    private Product read(ResultSet rs) throws SQLException { return new Product(rs.getInt("Product_ID"), rs.getString("Product_Name"), rs.getString("Product_Description"), rs.getString("Product_Color"), rs.getDouble("Product_Size"), rs.getDouble("Product_Price")); }
-    public Optional<Product> get(int id) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("SELECT * FROM SS_Product WHERE Product_ID = ?")) {
+public class ProductsDAO implements DAO<Products> {
+    private Products read(ResultSet rs) throws SQLException { return new Products(rs.getInt("Product_ID"), rs.getString("Product_Name"), rs.getString("Product_Description"), rs.getString("Product_Color"), rs.getDouble("Product_Size"), rs.getDouble("Product_Price")); }
+    public Optional<Products> get(int id) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("SELECT * FROM Product WHERE Product_ID = ?")) {
             stmt.setInt(1,id);
             try (ResultSet rs = stmt.executeQuery()) { return rs.next() ? Optional.of(read(rs)) : Optional.empty(); }
         } catch (SQLException e) { throw new IllegalStateException("Database read failed",e); }
     }
-    public List<Product> getAll() {
-        List<Product> result = new ArrayList<>();
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("SELECT * FROM SS_Product ORDER BY Product_ID"); ResultSet rs = stmt.executeQuery()) {
+    public List<Products> getAll() {
+        List<Products> result = new ArrayList<>();
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("SELECT * FROM Product ORDER BY Product_ID"); ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) result.add(read(rs));
             return result;
         } catch (SQLException e) { throw new IllegalStateException("Database read failed",e); }
     }
-    public void insert(Product value) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("INSERT INTO SS_Product (Product_Name, Product_Description, Product_Color, Product_Size, Product_Price) VALUES (?, ?, ?, ?, ?)")) {
+    public void insert(Products value) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("INSERT INTO Product (Product_Name, Product_Description, Product_Color, Product_Size, Product_Price) VALUES (?, ?, ?, ?, ?)")) {
             stmt.setString(1, value.getName());
             stmt.setString(2, value.getDescription());
             stmt.setString(3, value.getColor());
@@ -27,8 +27,8 @@ public class ProductDAO implements DAO<Product> {
             stmt.executeUpdate();
         } catch (SQLException e) { throw new IllegalStateException("Database insert failed",e); }
     }
-    public void update(Product value) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("UPDATE SS_Product SET Product_Name=?, Product_Description=?, Product_Color=?, Product_Size=?, Product_Price=? WHERE Product_ID=?")) {
+    public void update(Products value) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("UPDATE Product SET Product_Name=?, Product_Description=?, Product_Color=?, Product_Size=?, Product_Price=? WHERE Product_ID=?")) {
             stmt.setString(1, value.getName());
             stmt.setString(2, value.getDescription());
             stmt.setString(3, value.getColor());
@@ -38,8 +38,8 @@ public class ProductDAO implements DAO<Product> {
             stmt.executeUpdate();
         } catch (SQLException e) { throw new IllegalStateException("Database update failed",e); }
     }
-    public void delete(Product value) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("DELETE FROM SS_Product WHERE Product_ID=?")) {
+    public void delete(Products value) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("DELETE FROM Product WHERE Product_ID=?")) {
             stmt.setInt(1,value.getID()); stmt.executeUpdate();
         } catch (SQLException e) { throw new IllegalStateException("Database delete failed",e); }
     }

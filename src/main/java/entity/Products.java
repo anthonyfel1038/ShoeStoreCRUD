@@ -1,6 +1,6 @@
 package entity;
 
-public class Product {
+public class Products {
     private int ID;
     private String name;
     private String description;
@@ -8,7 +8,7 @@ public class Product {
     private double size;
     private double price;
 
-    public Product(int ID, String name, String description, String color, double size, double price) {
+    public Products(int ID, String name, String description, String color, double size, double price) {
         this.ID = ID;
         this.name = name;
         this.description = description;
@@ -17,7 +17,7 @@ public class Product {
         this.price = price;
     }
     
-    public Product(int ID, String name, String color, double size, double price) {
+    public Products(int ID, String name, String color, double size, double price) {
         this.ID = ID;
         this.name = name;
         this.color = color;

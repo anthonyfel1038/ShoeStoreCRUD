@@ -1,0 +1,1 @@
+RENAME TABLE SS_Product TO Product;
